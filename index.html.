@@ -3,281 +3,461 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10152b">
 <title>QuizMaster CI</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10152b;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
-header {
-  margin: 20px 0 30px;
-}
-header h1 {
-  color: #ffd447;
-  font-size: 30px;
-}
-header p {
-  color: #cbd1e8;
-}
-.container {
-  max-width: 500px;
-  margin: auto;
-  background: #1d2745;
-  padding: 22px;
-  border-radius: 18px;
-}
-input {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 9px;
-  margin: 12px 0;
-  font-size: 16px;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  border: none;
-  border-radius: 9px;
-  background: #ffd447;
-  color: #10152b;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-button.option {
-  background: #344365;
-  color: white;
-}
-button:disabled {
-  opacity: 0.7;
-  cursor: default;
-}
-#question {
-  font-size: 21px;
-  margin: 25px 0;
-}
-#status, #feedback {
-  color: #ffd447;
-  font-weight: bold;
-}
-.hidden {
-  display: none;
-}
-footer {
-  margin-top: 25px;
-  color: #aab3ce;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#10152b;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px;background:#1d2745}
+header h1{color:#ffd447;margin:5px}
+header p{color:#ccd3e8}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#151e36}
+button{border:0;border-radius:9px;padding:13px;background:#ffd447;color:#10152b;font-weight:bold;cursor:pointer}
+nav button{min-width:90px}
+button:disabled{opacity:.5}
+input,select{width:100%;padding:13px;border:0;border-radius:8px;margin:8px 0;font-size:16px}
+main{max-width:650px;margin:20px auto;padding:0 14px}
+.card{background:#1d2745;border-radius:15px;padding:20px;margin-bottom:15px}
+h2{color:#ffd447}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu button{min-height:105px;font-size:16px}
+.option{display:block;width:100%;margin:9px 0;background:#344365;color:white}
+.hidden{display:none!important}
+.muted{color:#bdc7e3;font-size:14px}
+.feedback{color:#ffd447;font-weight:bold;min-height:24px}
+.score{font-size:27px;color:#ffd447}
+.back{background:#344365;color:white;margin-bottom:12px}
+.timer{font-size:21px;color:#ffd447;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #394665;text-align:left}
+footer{text-align:center;padding:25px;color:#9eabc9}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>QuizMaster CI</h1>
-  <p>Teste tes connaissances et deviens un champion !</p>
+<h1>QUIZMASTER CI</h1>
+<p>Joue, réfléchis et deviens un champion !</p>
 </header>
 
-<div class="container">
+<nav>
+<button onclick="home()">Accueil</button>
+<button onclick="openSection('quiz')">Quiz</button>
+<button onclick="openSection('vrai')">Vrai/Faux</button>
+<button onclick="openSection('enigmes')">Énigmes</button>
+<button onclick="openSection('defis')">Défis</button>
+<button onclick="openSection('classement')">Classement</button>
+</nav>
 
-  <div id="start">
-    <h2>Bienvenue !</h2>
-    <p>Entre ton pseudo pour commencer.</p>
-    <input id="pseudo" maxlength="20"
-      placeholder="Ton pseudo">
-    <button onclick="startQuiz()">COMMENCER</button>
-  </div>
+<main>
 
-  <div id="game" class="hidden">
-    <p id="player"></p>
-    <p id="status"></p>
-    <h2 id="question"></h2>
-    <div id="answers"></div>
-    <p id="feedback"></p>
-    <button id="next" class="hidden"
-      onclick="nextQuestion()">QUESTION SUIVANTE</button>
-  </div>
-
-  <div id="result" class="hidden">
-    <h2>Quiz terminé !</h2>
-    <p id="finalScore"></p>
-    <button onclick="restartQuiz()">REJOUER</button>
-  </div>
-
+<section id="accueil">
+<div class="card">
+<h2>Bienvenue sur QuizMaster CI</h2>
+<p>Choisis ton activité et teste tes connaissances !</p>
+<input id="pseudo" maxlength="20" placeholder="Entre ton pseudo">
 </div>
+<div class="menu">
+<button onclick="openSection('quiz')">📚<br>QUIZ PAR DISCIPLINE</button>
+<button onclick="openSection('vrai')">⚖️<br>VRAI OU FAUX</button>
+<button onclick="openSection('enigmes')">🧠<br>ÉNIGMES</button>
+<button onclick="openSection('defis')">⏱️<br>DÉFIS CHRONOMÉTRÉS</button>
+<button onclick="openSection('classement')">🏆<br>CLASSEMENT</button>
+</div>
+</section>
 
-<footer>
-  QuizMaster CI - Apprendre en s'amusant.
-</footer>
+<section id="quiz" class="hidden">
+<button class="back" onclick="home()">← Accueil</button>
+<div class="card">
+<h2>Quiz par discipline</h2>
+<select id="discipline">
+<option value="Toutes">Toutes les disciplines</option>
+<option value="Afrique">Afrique et géographie</option>
+<option value="Maths">Mathématiques</option>
+<option value="Sciences">Sciences</option>
+<option value="Histoire">Histoire</option>
+<option value="Sport">Sport</option>
+<option value="Francais">Français</option>
+</select>
+<p class="muted">20 secondes par question.</p>
+<button onclick="startQuiz()">COMMENCER</button>
+</div>
+</section>
+
+<section id="vrai" class="hidden">
+<button class="back" onclick="home()">← Accueil</button>
+<div class="card">
+<h2>Vrai ou Faux</h2>
+<p class="muted">15 secondes par affirmation.</p>
+<button onclick="startVF()">JOUER</button>
+</div>
+</section>
+
+<section id="enigmes" class="hidden">
+<button class="back" onclick="home()">← Accueil</button>
+<div class="card">
+<h2>Énigmes et devinettes</h2>
+<p class="muted">30 secondes pour trouver chaque réponse.</p>
+<button onclick="startRiddle()">COMMENCER</button>
+</div>
+</section>
+
+<section id="defis" class="hidden">
+<button class="back" onclick="home()">← Accueil</button>
+<div class="card">
+<h2>Défi chronométré</h2>
+<p>Réponds au maximum de questions en 60 secondes !</p>
+<p class="muted">20 secondes maximum par question.</p>
+<button onclick="startChallenge()">RELEVER LE DÉFI</button>
+</div>
+</section>
+
+<section id="classement" class="hidden">
+<button class="back" onclick="home()">← Accueil</button>
+<div class="card">
+<h2>🏆 Classement</h2>
+<p class="muted">Meilleurs scores enregistrés sur cet appareil.</p>
+<div id="ranking"></div>
+</div>
+</section>
+
+<section id="jeu" class="hidden">
+<button class="back" onclick="home()">← Quitter</button>
+<div class="card">
+<p id="joueur"></p>
+<p id="progression"></p>
+<p id="totalTimer" class="timer hidden"></p>
+<p id="timer" class="timer"></p>
+<h2 id="question"></h2>
+<div id="reponses"></div>
+<p id="feedback" class="feedback"></p>
+<button id="suivant" class="hidden" onclick="nextQuestion()">QUESTION SUIVANTE</button>
+</div>
+</section>
+
+<section id="resultat" class="hidden">
+<div class="card">
+<h2>Partie terminée !</h2>
+<p id="resultName"></p>
+<p id="resultScore" class="score"></p>
+<p id="resultMessage"></p>
+<button onclick="home()">RETOUR À L'ACCUEIL</button>
+<button onclick="openSection('classement')">VOIR LE CLASSEMENT</button>
+</div>
+</section>
+
+</main>
+
+<footer>QuizMaster CI © 2026</footer>
 
 <script>
-const questions = [
-  {
-    q: "Quelle est la capitale de la Côte d'Ivoire ?",
-    a: ["Abidjan", "Yamoussoukro", "Bouaké"],
-    correct: 1
-  },
-  {
-    q: "Combien font 8 × 7 ?",
-    a: ["54", "56", "64"],
-    correct: 1
-  },
-  {
-    q: "Quel est le plus grand océan du monde ?",
-    a: ["Atlantique", "Indien", "Pacifique"],
-    correct: 2
-  },
-  {
-    q: "Combien de côtés possède un hexagone ?",
-    a: ["5", "6", "8"],
-    correct: 1
-  },
-  {
-    q: "Quelle planète est surnommée la planète rouge ?",
-    a: ["Mars", "Vénus", "Jupiter"],
-    correct: 0
-  },
-  {
-    q: "Quel est le symbole chimique de l'eau ?",
-    a: ["CO2", "O2", "H2O"],
-    correct: 2
-  },
-  {
-    q: "En quelle année la Côte d'Ivoire a-t-elle obtenu son indépendance ?",
-    a: ["1960", "1958", "1965"],
-    correct: 0
-  },
-  {
-    q: "Quel animal est appelé le roi de la savane ?",
-    a: ["Éléphant", "Lion", "Girafe"],
-    correct: 1
-  },
-  {
-    q: "Combien de jours compte une année normale ?",
-    a: ["360", "365", "366"],
-    correct: 1
-  },
-  {
-    q: "Quel continent abrite la Côte d'Ivoire ?",
-    a: ["Europe", "Asie", "Afrique"],
-    correct: 2
-  }
+const quizData=[
+["Afrique","Quelle est la capitale politique de la Côte d'Ivoire ?",["Abidjan","Yamoussoukro","Bouaké"],1],
+["Afrique","Quel est le plus grand désert chaud du monde ?",["Sahara","Gobi","Kalahari"],0],
+["Afrique","Combien de pays compte l'Afrique ?",["45","54","60"],1],
+["Afrique","Quel fleuve traverse l'Égypte ?",["Nil","Niger","Congo"],0],
+["Afrique","Quelle monnaie utilise la Côte d'Ivoire ?",["Naira","Franc CFA","Cedi"],1],
+["Maths","Combien font 12 × 8 ?",["86","96","108"],1],
+["Maths","Quelle est la racine carrée de 81 ?",["7","8","9"],2],
+["Maths","Combien font 150 ÷ 5 ?",["25","30","35"],1],
+["Maths","Quel est le double de 47 ?",["84","94","104"],1],
+["Maths","Combien vaut 15² ?",["125","225","250"],1],
+["Sciences","Quelle planète est surnommée la planète rouge ?",["Mars","Vénus","Jupiter"],0],
+["Sciences","Quel gaz les plantes absorbent-elles ?",["Oxygène","Dioxyde de carbone","Azote"],1],
+["Sciences","Quel organe pompe le sang ?",["Poumon","Cœur","Foie"],1],
+["Sciences","Quelle est la formule chimique de l'eau ?",["CO2","H2O","O2"],1],
+["Sciences","Combien de dents possède généralement un adulte ?",["28","32","36"],1],
+["Histoire","En quelle année la Côte d'Ivoire est-elle devenue indépendante ?",["1960","1958","1965"],0],
+["Histoire","Qui fut le premier président ivoirien ?",["Félix Houphouët-Boigny","Laurent Gbagbo","Henri Konan Bédié"],0],
+["Histoire","En quelle année débuta la Révolution française ?",["1789","1815","1848"],0],
+["Histoire","Quelle civilisation a construit les pyramides de Gizeh ?",["Romaine","Égyptienne antique","Grecque"],1],
+["Histoire","Nelson Mandela était originaire de quel pays ?",["Kenya","Afrique du Sud","Ghana"],1],
+["Sport","Combien de joueurs une équipe de football aligne-t-elle ?",["9","10","11"],2],
+["Sport","Quelle est la durée normale d'un match de football ?",["80 min","90 min","100 min"],1],
+["Sport","Quel pays a remporté la Coupe du monde 2022 ?",["France","Argentine","Brésil"],1],
+["Sport","Dans quel sport utilise-t-on un panier ?",["Basketball","Tennis","Rugby"],0],
+["Sport","Combien de joueurs de basketball par équipe sont sur le terrain ?",["5","6","7"],0],
+["Francais","Quel est le pluriel de cheval ?",["Chevals","Chevaux","Chevales"],1],
+["Francais","Quel est le contraire de courageux ?",["Brave","Peureux","Fort"],1],
+["Francais","Quel mot est un verbe ?",["Maison","Courir","Joli"],1],
+["Francais","Combien de syllabes dans papillon ?",["2","3","4"],1],
+["Francais","Quel est le féminin de acteur ?",["Acteuse","Actrice","Acteure"],1]
 ];
 
-let playerName = "";
-let index = 0;
-let score = 0;
-let answered = false;
+const vfData=[
+["La Terre tourne autour du Soleil.",true],
+["Abidjan est la capitale politique de la Côte d'Ivoire.",false],
+["Un triangle possède trois côtés.",true],
+["Le Soleil est une planète.",false],
+["L'eau bout normalement à 100 °C au niveau de la mer.",true],
+["Le français est une langue officielle en Côte d'Ivoire.",true],
+["Mars est une étoile.",false],
+["Un siècle compte 100 ans.",true],
+["Le mont Everest est le plus haut sommet du monde au-dessus du niveau de la mer.",true],
+["Les poissons respirent généralement avec des branchies.",true]
+];
 
-function startQuiz() {
-  const name = document.getElementById("pseudo").value.trim();
+const riddles=[
+["Je possède des aiguilles mais je ne sais pas coudre. Qui suis-je ?","horloge"],
+["Plus je sèche, plus je deviens mouillé. Qui suis-je ?","serviette"],
+["J'ai des dents mais je ne mange pas. Qui suis-je ?","peigne"],
+["Je monte et je descends sans bouger. Qui suis-je ?","escalier"],
+["Je suis plein de trous mais je retiens l'eau. Qui suis-je ?","éponge"],
+["On me casse avant de m'utiliser. Qui suis-je ?","oeuf"],
+["Je peux faire le tour du monde en restant dans un coin. Qui suis-je ?","timbre"],
+["Je grandis quand on m'enlève quelque chose. Qui suis-je ?","trou"]
+];
 
-  if (!name) {
-    alert("Entre ton pseudo avant de commencer.");
-    return;
-  }
+let player="Joueur";
+let mode="";
+let questions=[];
+let index=0;
+let score=0;
+let locked=false;
+let questionInterval=null;
+let totalInterval=null;
+let timeLeft=0;
+let totalLeft=60;
+let finished=false;
 
-  playerName = name;
-  index = 0;
-  score = 0;
-
-  document.getElementById("start").classList.add("hidden");
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("game").classList.remove("hidden");
-  document.getElementById("player").textContent =
-    "Joueur : " + playerName;
-
-  showQuestion();
+function getPlayer(){
+ const p=document.getElementById("pseudo").value.trim();
+ if(p){
+  player=p;
+  localStorage.setItem("qmPlayer",p);
+ }else{
+  player=localStorage.getItem("qmPlayer")||"Joueur";
+ }
+ return player;
 }
 
-function showQuestion() {
-  answered = false;
+function stopTimers(){
+ clearInterval(questionInterval);
+ clearInterval(totalInterval);
+ questionInterval=null;
+ totalInterval=null;
+}
 
-  const q = questions[index];
+function home(){
+ stopTimers();
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById("accueil").classList.remove("hidden");
+}
 
-  document.getElementById("status").textContent =
-    "Question " + (index + 1) + " / " + questions.length +
-    " | Score : " + score;
+function openSection(id){
+ stopTimers();
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="classement")showRanking();
+}
 
-  document.getElementById("question").textContent = q.q;
-  document.getElementById("feedback").textContent = "";
-  document.getElementById("next").classList.add("hidden");
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
-  const answers = document.getElementById("answers");
-  answers.innerHTML = "";
+function saveScore(points,activity){
+ let scores=JSON.parse(localStorage.getItem("qmScores")||"[]");
+ scores.push({name:player,score:points,activity:activity});
+ scores.sort((a,b)=>b.score-a.score);
+ localStorage.setItem("qmScores",JSON.stringify(scores.slice(0,50)));
+}
 
-  q.a.forEach((answer, i) => {
-    const btn = document.createElement("button");
-    btn.className = "option";
-    btn.textContent = answer;
-    btn.onclick = () => checkAnswer(i, btn);
-    answers.appendChild(btn);
+function showRanking(){
+ let scores=JSON.parse(localStorage.getItem("qmScores")||"[]");
+ let area=document.getElementById("ranking");
+ if(!scores.length){
+  area.innerHTML="<p>Aucun score enregistré pour le moment.</p>";
+  return;
+ }
+ area.innerHTML="<table><tr><th>Joueur</th><th>Points</th><th>Jeu</th></tr>"+
+ scores.map(s=>"<tr><td>"+escapeHTML(s.name)+"</td><td>"+s.score+"</td><td>"+escapeHTML(s.activity)+"</td></tr>").join("")+"</table>";
+}
+
+function shuffle(arr){
+ return [...arr].sort(()=>Math.random()-.5);
+}
+
+function showGame(){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById("jeu").classList.remove("hidden");
+ document.getElementById("joueur").textContent="Joueur : "+player;
+ document.getElementById("totalTimer").classList.toggle("hidden",mode!=="Défi");
+ document.getElementById("suivant").classList.remove("hidden");
+ document.getElementById("suivant").onclick=nextQuestion;
+ index=0;
+ score=0;
+ finished=false;
+ showQuestion();
+}
+
+function startQuiz(){
+ getPlayer();
+ let cat=document.getElementById("discipline").value;
+ questions=shuffle(quizData.filter(q=>cat==="Toutes"||q[0]===cat));
+ mode="Quiz";
+ showGame();
+}
+
+function startChallenge(){
+ getPlayer();
+ questions=shuffle(quizData);
+ mode="Défi";
+ totalLeft=60;
+ showGame();
+ totalInterval=setInterval(()=>{
+  totalLeft--;
+  document.getElementById("totalTimer").textContent="Temps total : "+totalLeft+" secondes";
+  if(totalLeft<=0)endGame();
+ },1000);
+}
+
+function startVF(){
+ getPlayer();
+ questions=shuffle(vfData).map(q=>({type:"vf",question:q[0],correct:q[1]}));
+ mode="Vrai ou Faux";
+ showGame();
+}
+
+function startRiddle(){
+ getPlayer();
+ questions=shuffle(riddles).map(q=>({type:"riddle",question:q[0],correct:q[1]}));
+ mode="Énigmes";
+ showGame();
+}
+
+function startQuestionTimer(seconds){
+ clearInterval(questionInterval);
+ timeLeft=seconds;
+ document.getElementById("timer").textContent="Temps : "+timeLeft+" s";
+ questionInterval=setInterval(()=>{
+  timeLeft--;
+  document.getElementById("timer").textContent="Temps : "+timeLeft+" s";
+  if(timeLeft<=0){
+   clearInterval(questionInterval);
+   questionInterval=null;
+   timeoutAnswer();
+  }
+ },1000);
+}
+
+function showQuestion(){
+ if(finished)return;
+ if(index>=questions.length){endGame();return;}
+ locked=false;
+ let q=questions[index];
+ document.getElementById("progression").textContent=
+ "Question "+(index+1)+" / "+questions.length+" | Score : "+score;
+ document.getElementById("question").textContent=q.question||q[1];
+ document.getElementById("feedback").textContent="";
+ document.getElementById("reponses").innerHTML="";
+ document.getElementById("suivant").classList.add("hidden");
+
+ let limit=mode==="Quiz"?20:mode==="Défi"?20:mode==="Vrai ou Faux"?15:30;
+ startQuestionTimer(limit);
+
+ if(mode==="Quiz"||mode==="Défi"){
+  q[2].forEach((a,i)=>{
+   let b=document.createElement("button");
+   b.className="option";
+   b.textContent=a;
+   b.onclick=()=>checkMCQ(i);
+   document.getElementById("reponses").appendChild(b);
   });
+ }else if(mode==="Vrai ou Faux"){
+  [true,false].forEach(v=>{
+   let b=document.createElement("button");
+   b.className="option";
+   b.textContent=v?"VRAI":"FAUX";
+   b.onclick=()=>finishQuestion(v===q.correct,
+    v===q.correct?"Bonne réponse ! +10 points":"Mauvaise réponse.");
+   document.getElementById("reponses").appendChild(b);
+  });
+ }else{
+  let input=document.createElement("input");
+  input.id="riddleInput";
+  input.placeholder="Écris ta réponse ici";
+  document.getElementById("reponses").appendChild(input);
+  let b=document.createElement("button");
+  b.textContent="VÉRIFIER";
+  b.onclick=checkRiddle;
+  document.getElementById("reponses").appendChild(b);
+ }
 }
 
-function checkAnswer(choice, selectedButton) {
-  if (answered) return;
-  answered = true;
-
-  const q = questions[index];
-  const buttons = document.querySelectorAll(".option");
-
-  buttons.forEach(btn => btn.disabled = true);
-
-  if (choice === q.correct) {
-    score += 10;
-    document.getElementById("feedback").textContent =
-      "Bonne réponse ! +10 points";
-  } else {
-    document.getElementById("feedback").textContent =
-      "Mauvaise réponse. La bonne réponse était : " +
-      q.a[q.correct];
-  }
-
-  document.getElementById("status").textContent =
-    "Question " + (index + 1) + " / " + questions.length +
-    " | Score : " + score;
-
-  document.getElementById("next").classList.remove("hidden");
+function checkMCQ(choice){
+ let q=questions[index];
+ finishQuestion(choice===q[3],
+ choice===q[3]?"Bonne réponse ! +10 points":"Mauvaise réponse. Réponse : "+q[2][q[3]]);
 }
 
-function nextQuestion() {
-  index++;
-
-  if (index < questions.length) {
-    showQuestion();
-  } else {
-    endQuiz();
-  }
+function normalize(s){
+ return String(s).toLowerCase().normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"")
+ .replace(/[^a-z0-9]/g,"");
 }
 
-function endQuiz() {
-  document.getElementById("game").classList.add("hidden");
-  document.getElementById("result").classList.remove("hidden");
-
-  document.getElementById("finalScore").textContent =
-    playerName + ", ton score est de " + score +
-    " points sur " + (questions.length * 10) + " !";
+function checkRiddle(){
+ let input=document.getElementById("riddleInput");
+ if(!input.value.trim()){
+  alert("Écris une réponse !");
+  return;
+ }
+ let correct=normalize(questions[index].correct);
+ let given=normalize(input.value);
+ finishQuestion(given===correct,
+ given===correct?"Bravo ! +10 points":"Mauvaise réponse. Réponse : "+questions[index].correct);
 }
 
-function restartQuiz() {
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("start").classList.remove("hidden");
-  document.getElementById("pseudo").value = playerName;
+function finishQuestion(correct,message){
+ if(locked||finished)return;
+ locked=true;
+ clearInterval(questionInterval);
+ questionInterval=null;
+ if(correct)score+=10;
+ document.getElementById("feedback").textContent=message;
+ document.querySelectorAll("#reponses button,#reponses input").forEach(b=>b.disabled=true);
+ document.getElementById("progression").textContent=
+ "Question "+(index+1)+" / "+questions.length+" | Score : "+score;
+ document.getElementById("suivant").classList.remove("hidden");
+ if(mode==="Défi"){
+  document.getElementById("suivant").textContent="QUESTION SUIVANTE";
+ }
 }
+
+function timeoutAnswer(){
+ if(locked||finished)return;
+ locked=true;
+ document.querySelectorAll("#reponses button,#reponses input").forEach(b=>b.disabled=true);
+ document.getElementById("feedback").textContent="Temps écoulé ! Aucune réponse.";
+ document.getElementById("suivant").classList.remove("hidden");
+}
+
+function nextQuestion(){
+ if(finished)return;
+ index++;
+ if(mode==="Défi"&&totalLeft<=0){
+  endGame();
+  return;
+ }
+ showQuestion();
+}
+
+function endGame(){
+ if(finished)return;
+ finished=true;
+ stopTimers();
+ saveScore(score,mode);
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById("resultat").classList.remove("hidden");
+ document.getElementById("resultName").textContent="Joueur : "+player;
+ document.getElementById("resultScore").textContent=score+" points";
+ document.getElementById("resultMessage").textContent=
+ "Activité : "+mode+" | Questions traitées : "+index+(index<questions.length?" / "+questions.length:" / "+questions.length);
+}
+
+let saved=localStorage.getItem("qmPlayer");
+if(saved)document.getElementById("pseudo").value=saved;
 </script>
-
 </body>
 </html>

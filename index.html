@@ -4,43 +4,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10152b">
+<meta name="theme-color" content="#f7b500">
+<meta name="description" content="QuizMaster CI : quiz, énigmes, vrai ou faux et défis chronométrés sur la culture générale africaine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffc928'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='38' font-weight='900' fill='%2310152b'%3EQ%3C/text%3E%3C/svg%3E">
 <title>QuizMaster CI</title>
 <style>
+:root{--navy:#10152b;--navy2:#171f3d;--yellow:#ffc928;--orange:#f59a23;--cream:#fffaf0;--muted:#98a3bf}
 *{box-sizing:border-box}
-body{margin:0;background:#10152b;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px;background:#1d2745}
-header h1{color:#ffd447;margin:5px}
-header p{color:#ccd3e8}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#151e36}
-button{border:0;border-radius:9px;padding:13px;background:#ffd447;color:#10152b;font-weight:bold;cursor:pointer}
-nav button{min-width:90px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:white;font-family:Inter,Segoe UI,Arial,sans-serif}
+header{padding:18px 5%;background:rgba(16,21,43,.96);border-bottom:1px solid rgba(255,255,255,.07)}
+.brandbar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}
+.brandmark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--yellow);color:var(--navy);font-size:22px}
+.brand span:last-child{color:var(--yellow)}
+nav{display:flex;gap:6px}
+nav button{padding:10px 13px;border:0;border-radius:10px;background:transparent;color:#dce3f7;font-weight:700;cursor:pointer}
+nav button:hover{background:rgba(255,201,40,.12);color:var(--yellow)}
+button{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--navy);font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(245,154,35,.14)}
 button:disabled{opacity:.5}
-input,select{width:100%;padding:13px;border:0;border-radius:8px;margin:8px 0;font-size:16px}
-main{max-width:650px;margin:20px auto;padding:0 14px}
-.card{background:#1d2745;border-radius:15px;padding:20px;margin-bottom:15px}
-h2{color:#ffd447}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menu button{min-height:105px;font-size:16px}
+input,select{width:100%;padding:14px;border:1px solid #394665;border-radius:12px;margin:8px 0;font-size:16px;background:#202a49;color:white}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 50px}
+.hero{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.eyebrow{display:inline-block;color:var(--yellow);font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.hero h1{max-width:680px;margin:14px 0;font-size:clamp(44px,7vw,82px);line-height:.95;letter-spacing:-4px}
+.hero h1 span{color:var(--yellow)}
+.hero p{max-width:590px;font-size:18px;line-height:1.65;color:#ccd3e8}
+.heroactions{display:flex;align-items:center;gap:12px;margin-top:24px}
+.heroactions input{width:220px;margin:0}
+.heroactions .secondary{background:transparent;border:1px solid #4a5574;color:white;box-shadow:none}
+.hero-card{position:relative;min-height:400px;border-radius:32px;background:linear-gradient(145deg,#202b51,#12172e);border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.28);display:grid;place-items:center;overflow:hidden}
+.hero-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--yellow);filter:blur(0);opacity:.12}
+.quiz-bubble{position:relative;width:78%;padding:28px;border-radius:24px;background:white;color:var(--navy);transform:rotate(-2deg)}
+.quiz-bubble small{color:#777;letter-spacing:1px;font-weight:800}
+.quiz-bubble h2{font-size:24px;color:var(--navy)}
+.quiz-bubble span{display:block;margin-top:12px;padding:12px;border-radius:10px;background:#eff1f7;font-weight:800}
+.quiz-bubble span.correct{background:#dff7df;color:#237523}
+.card{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;margin-bottom:15px;box-shadow:0 18px 50px rgba(0,0,0,.15)}
+h2{color:var(--yellow)}
+.menu{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mode-card{min-height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;background:linear-gradient(145deg,#202b51,#192140);border:1px solid rgba(255,255,255,.08);color:white;box-shadow:none}
+.mode-card:hover{transform:translateY(-4px);border-color:rgba(255,201,40,.6)}
+.mode-icon{font-size:30px;margin-bottom:auto}
 .option{display:block;width:100%;margin:9px 0;background:#344365;color:white}
 .hidden{display:none!important}
-.muted{color:#bdc7e3;font-size:14px}
-.feedback{color:#ffd447;font-weight:bold;min-height:24px}
-.score{font-size:27px;color:#ffd447}
-.back{background:#344365;color:white;margin-bottom:12px}
-.timer{font-size:21px;color:#ffd447;font-weight:bold}
+.muted{color:var(--muted);font-size:14px}
+.feedback{color:var(--yellow);font-weight:bold;min-height:24px}
+.score{font-size:27px;color:var(--yellow)}
+.back{background:#344365;color:white;margin-bottom:12px;box-shadow:none}
+.timer{font-size:21px;color:var(--yellow);font-weight:bold}
 table{width:100%;border-collapse:collapse}
 td,th{padding:10px;border-bottom:1px solid #394665;text-align:left}
-footer{text-align:center;padding:25px;color:#9eabc9}
+footer{text-align:center;padding:25px;color:#9eabc9;border-top:1px solid rgba(255,255,255,.06)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:30px}.hero-card{min-height:330px}.menu{grid-template-columns:repeat(2,1fr)}nav{width:100%;overflow-x:auto}.brandbar{align-items:flex-start;flex-direction:column;gap:14px}.hero h1{letter-spacing:-2px}}
+@media(max-width:520px){main{padding:16px 14px 40px}.hero{gap:20px}.hero h1{font-size:48px}.heroactions{flex-direction:column}.heroactions input{width:100%}.heroactions button{width:100%}.menu{grid-template-columns:1fr}.mode-card{min-height:110px}.hero-card{min-height:300px}.brandbar nav{padding-bottom:4px}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>QUIZMASTER CI</h1>
-<p>Joue, réfléchis et deviens un champion !</p>
-</header>
-
+<div class="brandbar">
+<div class="brand"><span class="brandmark">Q</span><span>QUIZMASTER <span>CI</span></span></div>
 <nav>
 <button onclick="home()">Accueil</button>
 <button onclick="openSection('quiz')">Quiz</button>
@@ -49,21 +73,42 @@ footer{text-align:center;padding:25px;color:#9eabc9}
 <button onclick="openSection('defis')">Défis</button>
 <button onclick="openSection('classement')">Classement</button>
 </nav>
+</div>
+</header>
 
 <main>
 
 <section id="accueil">
+<div class="hero">
+<div>
+<span class="eyebrow">Culture · Afrique · Défis</span>
+<h1>Le quiz qui fait briller ton <span>savoir.</span></h1>
+<p>Teste tes connaissances, relève des défis chronométrés et découvre l’Afrique à travers des questions captivantes.</p>
+<div class="heroactions">
+<input id="pseudo" maxlength="20" placeholder="Ton pseudo" aria-label="Pseudo">
+<button onclick="openSection('quiz')">COMMENCER À JOUER</button>
+</div>
+</div>
+<div class="hero-card" aria-label="Aperçu d'une question">
+<div class="quiz-bubble">
+<small>QUESTION 1 / 10</small>
+<h2>Quelle ville est la capitale politique de la Côte d'Ivoire ?</h2>
+<span>Abidjan</span>
+<span class="correct">Yamoussoukro</span>
+</div>
+</div>
+</div>
+
 <div class="card">
-<h2>Bienvenue sur QuizMaster CI</h2>
-<p>Choisis ton activité et teste tes connaissances !</p>
-<input id="pseudo" maxlength="20" placeholder="Entre ton pseudo">
+<h2>Choisis ton défi</h2>
+<p class="muted">Plusieurs façons de jouer, une seule mission : battre ton meilleur score.</p>
 </div>
 <div class="menu">
-<button onclick="openSection('quiz')">📚<br>QUIZ PAR DISCIPLINE</button>
-<button onclick="openSection('vrai')">⚖️<br>VRAI OU FAUX</button>
-<button onclick="openSection('enigmes')">🧠<br>ÉNIGMES</button>
-<button onclick="openSection('defis')">⏱️<br>DÉFIS CHRONOMÉTRÉS</button>
-<button onclick="openSection('classement')">🏆<br>CLASSEMENT</button>
+<button class="mode-card" onclick="openSection('quiz')"><span class="mode-icon">📚</span><span>QUIZ PAR<br>DISCIPLINE</span></button>
+<button class="mode-card" onclick="openSection('vrai')"><span class="mode-icon">⚖️</span><span>VRAI OU<br>FAUX</span></button>
+<button class="mode-card" onclick="openSection('enigmes')"><span class="mode-icon">🧠</span><span>ÉNIGMES</span></button>
+<button class="mode-card" onclick="openSection('defis')"><span class="mode-icon">⏱️</span><span>DÉFI<br>CHRONOMÉTRÉ</span></button>
+<button class="mode-card" onclick="openSection('classement')"><span class="mode-icon">🏆</span><span>CLASSEMENT</span></button>
 </div>
 </section>
 
